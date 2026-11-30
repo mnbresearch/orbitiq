@@ -115,6 +115,7 @@ app.get("/robots.txt", (_req, res) => {
     "Allow: /sky",
     "Allow: /status.html",
     "Allow: /docs.html",
+    "Allow: /llms.txt",
     // The application itself is behind auth and has no public content to index.
     "Disallow: /app",
     "Disallow: /api/",
@@ -125,6 +126,40 @@ app.get("/robots.txt", (_req, res) => {
     ""
   ].join("\n"));
 });
+
+// A plain-text summary for AI answer engines (the llms.txt convention). Written
+// from the landing page's own claims, including what OrbitIQ does not do.
+const LLMS_TXT = [
+  "# OrbitIQ",
+  "",
+  "> Space traffic intelligence with a record you can prove. OrbitIQ screens spacecraft against every tracked object in the public catalogue, ranks close approaches by collision probability, and seals every warning and every operator decision into a tamper-evident archive that an insurer or regulator can verify without trusting the vendor. Built by MNB Research (https://www.mnbresearch.com).",
+  "",
+  "## What it does",
+  "- Screen: all-on-all conjunction screening on public GP element sets (CelesTrak, refreshed every six hours) propagated with SGP4, refined to time of closest approach, with a Foster 2D collision probability per encounter.",
+  "- Decide: for each warning above a mission's threshold, the team records its decision (monitor, manoeuvre, accept risk) and rationale; the decision is stored with the SHA-256 hash of the warning it answers.",
+  "- Prove: every archive row carries the hash of the previous row; the chain tip is published hourly to a public witness log; a Proof of Diligence report can be verified independently with no account.",
+  "- Scoped, time-boxed, revocable, read-only access for insurers, brokers and regulators. Evidence mapped to FCC, ISO 24113 and ESA practice, including what it cannot show.",
+  "",
+  "## Who it is for",
+  "Satellite operators and smallsat teams, constellations, space insurers and brokers, regulators and agencies.",
+  "",
+  "## Limits, stated plainly",
+  "- Not a replacement for conjunction data messages (CDMs): public elements have kilometre-level uncertainty.",
+  "- Not a compliance verdict; it holds evidence and says which obligations it cannot touch.",
+  "- Tamper-evident, not tamper-proof: the external witness is as strong as GitHub's timestamps.",
+  "- Open source (MIT) and self-hostable as a single Node.js service. Hosted workspaces are provisioned after a short conversation; plans differ by screening scope, history and API volume.",
+  "",
+  "## Pages",
+  "- [Home](https://orbit.mnbresearch.com/): product overview, FAQ and access request",
+  "- [Live sky](https://orbit.mnbresearch.com/sky): the live catalogue view",
+  "- [API documentation](https://orbit.mnbresearch.com/docs.html)",
+  "- [System status](https://orbit.mnbresearch.com/status.html)",
+  "- [Archive verification](https://orbit.mnbresearch.com/api/v1/archive/verify)",
+  "",
+  "Contact: the access-request form at https://orbit.mnbresearch.com/#request",
+  ""
+].join("\n");
+app.get("/llms.txt", (_req, res) => res.type("text/plain").send(LLMS_TXT));
 
 app.get("/sitemap.xml", (_req, res) => {
   const base = "https://orbit.mnbresearch.com";
