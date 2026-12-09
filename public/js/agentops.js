@@ -84,7 +84,10 @@ export async function mountAgentOps(root) {
       <div class="ai-card">
         <h3><span>Diligence &amp; Compliance</span><span style="color:#a78bfa;font-size:11px">● VERIFIED</span></h3>
         <p class="sub">Drafts immutable FCC 47 CFR § 25.114 &amp; ISO 24113 proof-of-diligence filings cryptographically sealed to the ledger.</p>
-        <button class="ai-card-btn" id="ai-btn-compliance">Draft FCC Filing</button>
+        <div style="display:flex;gap:6px;margin-top:8px">
+          <button class="ai-card-btn" id="ai-btn-compliance" style="flex:1">Draft &amp; Download Filing</button>
+          <a href="/evidence.html" target="_blank" class="ai-card-btn" style="flex:1;text-align:center;text-decoration:none;background:rgba(255,255,255,0.06);display:inline-flex;align-items:center;justify-content:center">Proof Ledger ↗</a>
+        </div>
       </div>
 
       <div class="ai-card">
@@ -297,8 +300,37 @@ export async function mountAgentOps(root) {
     sendQuery("Execute flight safety officer triage on all high-risk encounters in our fleet.");
   });
 
-  $("#ai-btn-compliance", wrap).addEventListener("click", () => {
-    sendQuery("Generate an FCC 47 CFR § 25.114 compliance diligence report for our latest avoidance maneuver.");
+  $("#ai-btn-compliance", wrap).addEventListener("click", async () => {
+    appendLog("🤖 Compliance Agent: Compiling FCC 47 CFR § 25.114 & ISO 24113 statutory disclosure...");
+    try {
+      const res = await fetch("/api/v1/agents/compliance", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          operatorName: "Commercial Satellite Operator",
+          spacecraftName: "Primary LEO Spacecraft",
+          noradId: "25544",
+          decision: "manoeuvre",
+          rationale: "Mitigated collision probability below 1e-4 threshold; zero secondary conjunctions verified."
+        })
+      });
+      const data = await res.json();
+      if (data.ok && data.compliance?.filingText) {
+        appendLog(`\n--- STATUTORY COMPLIANCE FILING ---\n${data.compliance.filingText}\n-----------------------------------\n[Verification Dossier: /evidence.html]`);
+        const blob = new Blob([data.compliance.filingText], { type: "text/markdown;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `fcc-25-114-compliance-filing-${new Date().toISOString().slice(0, 10)}.md`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        appendLog("✓ Downloaded statutory filing dossier (fcc-25-114-compliance-filing.md).");
+      } else {
+        appendLog(`⚠️ Error generating filing: ${data.error || "Unknown error"}`);
+      }
+    } catch (e) {
+      appendLog(`⚠️ Filing generation error: ${e.message}`);
+    }
   });
 
   $("#ai-btn-weather", wrap).addEventListener("click", () => {

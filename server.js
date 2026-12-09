@@ -52,6 +52,19 @@ app.use(compression());
 // anonymous users, and ten bad password attempts lock out every login.
 app.set("trust proxy", 1);
 app.use(express.json({ limit: "100kb" }));
+
+// ---------- HTTP Security Headers ----------
+app.use((req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "SAMEORIGIN");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("X-XSS-Protection", "1; mode=block");
+  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
+  if (req.secure || req.headers["x-forwarded-proto"] === "https") {
+    res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+  }
+  next();
+});
 // v10: the landing page is the front door; the console lives at /app
 const PUBLIC_DIR = path.join(__dirname, "public");
 
@@ -186,9 +199,29 @@ app.use("/vendor/satellite", express.static(path.join(__dirname, "node_modules",
 const PORT = process.env.PORT || 3000;
 const api = express.Router();
 
-// ---------- optional API-key auth + anonymous rate limiting ----------
+// ---------- CORS policy for API consumers ----------
+api.use((req, res, next) => {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization, X-API-Key");
+  if (req.method === "OPTIONS") return res.sendStatus(204);
+  next();
+});
+
+// ---------- optional API-key / bearer auth + anonymous rate limiting ----------
 const anonBuckets = new Map();
 api.use((req, res, next) => {
+  const authHeader = req.headers.authorization || "";
+  if (authHeader.startsWith("Bearer ")) {
+    const u = auth.sessionUser(authHeader.slice(7));
+    if (u) {
+      req.user = u;
+      if (u.workspaceId && !req.workspace) {
+        req.workspace = store.getWorkspace(u.workspaceId);
+      }
+    }
+  }
+
   const key = req.headers["x-api-key"] || req.query.apiKey;
   if (key) {
     const ws = store.findByKey(String(key));
@@ -199,7 +232,7 @@ api.use((req, res, next) => {
       return res.status(429).json({ error: "Daily call limit reached", plan: ws.plan, limit: plan.dailyCalls, upgrade: "Higher tiers include larger daily quotas." });
     }
     store.recordUsage(ws.apiKey);
-  } else {
+  } else if (!req.user) {
     // gentle per-IP limit for anonymous traffic so free users create workspaces
     const ip = req.ip || "?", min = Math.floor(Date.now() / 60000);
     if (anonBuckets.size > 5000) anonBuckets.clear();
@@ -289,7 +322,9 @@ const requirePlan = min => (req, res, next) => {
 };
 const requireWs = (req, res, next) => req.workspace ? next() : res.status(401).json({ error: "X-API-Key header required" });
 const requireAdmin = (req, res, next) =>
-  req.workspace?.role === "admin" ? next() : res.status(403).json({ error: "Admin key required" });
+  (req.workspace?.role === "admin" || req.user?.role === "admin")
+    ? next()
+    : res.status(403).json({ error: "Admin clearance required" });
 const requirePro = (req, res, next) =>
   (req.workspace && (req.workspace.plan === "pro" || req.workspace.role === "admin"))
     ? next()
@@ -1350,6 +1385,7 @@ function signInNoticeSuppressed(userId) {
 
 api.post("/auth/login", (req, res) => {
   const ip = req.ip || "?", min = Math.floor(Date.now() / 60000);
+  if (loginBuckets.size > 5000) loginBuckets.clear();
   const b = loginBuckets.get(ip);
   if (!b || b.min !== min) loginBuckets.set(ip, { min, n: 1 });
   else if (++b.n > 20) return res.status(429).json({ error: "Too many attempts — wait a minute" });
@@ -1773,7 +1809,7 @@ api.delete("/admin/workspaces/:id", requireAdmin, (req, res) => {
 api.post("/admin/broadcast", requireAdmin, (req, res) => {
   const message = String(req.body?.message || "").slice(0, 240);
   if (!message.trim()) return res.status(400).json({ error: "message required" });
-  broadcast("notice", { message, from: req.workspace.name });
+  broadcast("notice", { message, from: req.workspace?.name || req.user?.name || "Admin" });
   res.json({ ok: true, delivered: wss.clients.size });
 });
 api.post("/admin/scan-all", requireAdmin, async (req, res) => {

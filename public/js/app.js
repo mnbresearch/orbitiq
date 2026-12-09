@@ -649,6 +649,21 @@ function switchView(v) {
 }
 document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => switchView(t.dataset.view)));
 
+// Deep link support via URL parameters (e.g. ?view=copilot or ?view=ai or ?view=fleet)
+try {
+  const initParams = new URLSearchParams(window.location.search);
+  const targetView = initParams.get("view");
+  if (targetView) {
+    const canonical = (targetView === "copilot" || targetView === "ai") ? "ai" : targetView;
+    const tabEl = document.querySelector(`.tab[data-view="${canonical}"]`);
+    if (tabEl) {
+      setTimeout(() => tabEl.click(), 10);
+    } else {
+      switchView(canonical);
+    }
+  }
+} catch (_) {}
+
 // ----- analytics charts (hand-rolled canvas) -----
 function chart(cv, draw) {
   const dpr = Math.min(devicePixelRatio, 2);

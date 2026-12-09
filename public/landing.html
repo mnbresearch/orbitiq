@@ -261,6 +261,81 @@
     .hero h1 { font-size: 40px; }
     .hero h1 .ln { white-space: normal; }
   }
+
+  /* ---------- comparison matrix ---------- */
+  .cmp-wrap { margin-top: 28px; overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface, rgba(12,18,30,.72)); }
+  .cmp-table { width: 100%; border-collapse: collapse; min-width: 780px; text-align: left; font-size: 13.5px; }
+  .cmp-table th, .cmp-table td { padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .cmp-table th { font: 600 11.5px/1.3 var(--mono, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--muted, #9fb0c9); background: rgba(255,255,255,.02); }
+  .cmp-table th.col-oiq, .cmp-table td.col-oiq { background: rgba(103,182,255,.06); border-left: 1px solid rgba(103,182,255,.28); border-right: 1px solid rgba(103,182,255,.28); }
+  .cmp-table th.col-oiq { color: var(--accent, #67b6ff); }
+  .cmp-yes { color: #66e29a; font-weight: 600; }
+  .cmp-part { color: #fbbf24; }
+  .cmp-no { color: var(--muted, #8ba3c2); }
+
+  /* ---------- DPDP slim consent bar ---------- */
+  .consent-bar { position: fixed; left: 16px; right: 16px; bottom: 14px; z-index: 1045; max-width: 480px; margin: 0 auto;
+    background: rgba(7,12,20,.95); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    box-shadow: 0 14px 36px rgba(0,0,0,.5); font-size: 12.5px; color: var(--muted, #9fb0c9); }
+  .consent-bar.hide { display: none; }
+  .consent-btns { display: flex; gap: 8px; flex-shrink: 0; }
+  .consent-btns button { min-height: 36px; padding: 6px 12px; border-radius: 9px; font: 600 12px inherit; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--ink, #e8f0fa); }
+  .consent-btns .c-ok { background: var(--accent, #67b6ff); color: #04121f; border-color: transparent; }
+  @media (min-width: 900px) { .consent-bar { left: auto; right: 20px; max-width: 340px; margin: 0; flex-direction: column; align-items: flex-start; gap: 10px; } }
+  @media (max-width: 760px) { body.snd-has .consent-bar { bottom: 78px; } }
+
+  /* ---------- Flowing Section Navigator + Mobile Condensing (2026-12) ---------- */
+  :root { --sn-font: inherit; --sn-bg: #070c16; --sn-glass: rgba(7,12,22,.9); --sn-ac: #67b6ff; --sn-ac-soft: rgba(103,182,255,.18); --sn-ac-fg: #04121f; --sn-more: #fff; }
+  .snav-h, .snav-p, .snav-tip, .snd, .snm-more { font-family: var(--sn-font); line-height: 1.3; }
+  .snav-h { position: fixed; left: 0; top: 50%; transform: translateY(-50%); z-index: 1040; width: 30px; height: 96px; border: 0; padding: 0; border-radius: 0 16px 16px 0; background: var(--sn-glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 8px 30px rgba(0,0,0,.25), inset 0 0 0 1px rgba(255,255,255,.08); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform .5s cubic-bezier(.19,1,.22,1), opacity .4s; }
+  .snav-h.hide { transform: translate(-110%,-50%); opacity: 0; }
+  .snav-h .bar { position: relative; width: 3px; height: 60px; border-radius: 3px; background: rgba(255,255,255,.18); overflow: hidden; }
+  .snav-h .bar i { position: absolute; left: 0; top: 0; width: 100%; height: 0; background: var(--sn-ac); border-radius: 3px; transition: height .5s cubic-bezier(.19,1,.22,1); }
+  .snav-tip { position: fixed; left: 38px; top: 50%; z-index: 1040; transform: translate(-14px,-50%); opacity: 0; pointer-events: none; background: var(--sn-glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #fff; border: 1px solid rgba(255,255,255,.1); border-radius: 999px; padding: 8px 14px; font-size: .78rem; font-weight: 600; white-space: nowrap; transition: opacity .45s, transform .6s cubic-bezier(.19,1,.22,1); }
+  .snav-tip b { color: var(--sn-ac); margin-right: 6px; font-variant-numeric: tabular-nums; }
+  .snav-tip.on { opacity: 1; transform: translate(0,-50%); }
+  .snav-bd { position: fixed; inset: 0; z-index: 1049; background: rgba(5,5,6,.45); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity .45s; }
+  .snav-bd.on { opacity: 1; pointer-events: auto; }
+  .snav-p { position: fixed; left: 0; top: 50%; z-index: 1050; width: min(310px,84vw); max-height: 78vh; transform: translate(-104%,-50%); transition: transform .6s cubic-bezier(.19,1,.22,1); background: var(--sn-bg); color: #fff; border-radius: 0 24px 24px 0; box-shadow: 0 20px 60px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.07); display: flex; flex-direction: column; overflow: hidden; }
+  .snav-p.on { transform: translate(0,-50%); }
+  .snav-hd { padding: 18px 20px 12px; display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.09); }
+  .snav-hd span { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.62); font-weight: 700; }
+  .snav-hd em { font-style: normal; font-size: .75rem; color: var(--sn-ac); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .snav-pr { height: 2px; background: rgba(255,255,255,.09); } .snav-pr i { display: block; height: 100%; width: 0; background: var(--sn-ac); transition: width .5s; }
+  .snav-ul { list-style: none; margin: 0; padding: 8px 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .snav-ul li { margin: 0; }
+  .snav-ul a { display: flex; align-items: center; gap: 12px; padding: 11px 20px; color: rgba(255,255,255,.66); text-decoration: none; font-size: .95rem; font-weight: 600; transition: background .25s, color .25s; transform: translateX(-10px); opacity: 0; }
+  .snav-p.on .snav-ul a { transform: none; opacity: 1; transition: transform .5s cubic-bezier(.19,1,.22,1), opacity .5s, background .25s, color .25s; }
+  .snav-ul a:hover { background: rgba(255,255,255,.05); color: #fff; text-decoration: none; }
+  .snav-ul a .n { width: 24px; font-size: .72rem; color: rgba(255,255,255,.38); font-variant-numeric: tabular-nums; }
+  .snav-ul a.seen { color: rgba(255,255,255,.84); }
+  .snav-ul a.cur { color: #fff; background: linear-gradient(90deg, var(--sn-ac-soft), transparent); }
+  .snav-ul a.cur .n { color: var(--sn-ac); }
+  .snav-ul a .here { margin-left: auto; font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; color: var(--sn-ac); display: none; }
+  .snav-ul a.cur .here { display: inline; }
+  .snav-ft { padding: 14px 20px 18px; border-top: 1px solid rgba(255,255,255,.09); display: flex; gap: 10px; }
+  .snav-ft a { flex: 1; text-align: center; padding: 11px 8px; border-radius: 999px; font-weight: 700; font-size: .8rem; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .snav-ft .a1 { background: var(--sn-ac); color: var(--sn-ac-fg); } .snav-ft .a2 { border: 1px solid rgba(255,255,255,.2); color: #fff; }
+  .snm-more, .snd { display: none; }
+  @media (max-width: 760px) {
+    .snm-clip { position: relative; overflow: hidden; }
+    .snm-clip::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 140px; background: linear-gradient(to bottom, transparent, var(--snm-bg, #04060a) 85%); pointer-events: none; z-index: 2; }
+    .snm-more { display: flex; justify-content: center; padding: 4px 20px 30px; position: relative; z-index: 3; }
+    .snm-more button { border: 1px solid rgba(255,255,255,.35); background: rgba(7,12,22,.8); color: var(--sn-more, #fff); border-radius: 999px; padding: 12px 22px; min-height: 44px; font-weight: 700; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+    .snm-more button b { color: var(--sn-ac); margin-left: 6px; }
+    .snav-h { width: 26px; height: 84px; }
+    .snd { display: flex; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 1039; gap: 8px; padding: 8px; border-radius: 999px; background: var(--sn-glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.08); transform: translateY(140%); transition: transform .6s cubic-bezier(.19,1,.22,1); }
+    .snd.on { transform: none; }
+    .snd a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 6px; min-height: 44px; border-radius: 999px; font-weight: 700; font-size: .82rem; text-decoration: none; color: #fff; }
+    .snd .d1 { background: var(--sn-ac); color: var(--sn-ac-fg) !important; flex: 1.4; }
+    .snd .d3 { flex: 0 0 46px; background: #1f9d55; }
+    body.snd-has { padding-bottom: 84px; }
+    .snr { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; scroll-snap-type: x mandatory; gap: 14px !important; margin-left: -16px !important; margin-right: -16px !important; padding: 2px 16px 10px !important; scrollbar-width: none; grid-template-columns: none !important; }
+    .snr::-webkit-scrollbar { display: none; }
+    .snr > * { flex: 0 0 80% !important; max-width: 80% !important; width: auto !important; scroll-snap-align: start; margin: 0 !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { .snav-h, .snav-tip, .snav-p, .snav-bd, .snd, .snav-ul a { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -493,6 +568,89 @@
     </div>
     <div class="plans" id="plans-grid" aria-live="polite"></div>
     <div class="oss rv"><span><b>Open source, MIT-licensed.</b> Run the whole platform on your own infrastructure at no cost, or let us run it for you.</span><a class="btn sm" href="https://github.com/mnbresearch/orbitiq" target="_blank" rel="noopener">View on GitHub</a></div>
+  </div>
+</section>
+
+<!-- ═════════════ COMPARISON ═════════════ -->
+<section class="sec" id="comparison">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Comparison</span>
+      <h2>Where OrbitIQ sits alongside sensor networks and spreadsheets.</h2>
+      <p>LeoLabs and Slingshot operate proprietary sensor hardware for higher-precision tracking. OrbitIQ focuses on autonomous triage, Tsiolkovsky propellant math, and a verifiable Proof of Diligence ledger.</p>
+    </div>
+    <div class="cmp-wrap rv">
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th class="col-oiq">OrbitIQ (MNB Research)</th>
+            <th>LeoLabs</th>
+            <th>Slingshot</th>
+            <th>Kayhan Space</th>
+            <th>In-House Spreadsheets</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Multi-Agent Triage &amp; Burn Copilot</strong></td>
+            <td class="col-oiq"><span class="cmp-yes">✓ Built-in 4-agent swarm</span></td>
+            <td class="cmp-no">✗ Radar tracklets &amp; alerts</td>
+            <td class="cmp-no">✗ Analyst workflow</td>
+            <td class="cmp-part">▲ Cloud rule engine</td>
+            <td class="cmp-no">✗ Manual scripts</td>
+          </tr>
+          <tr>
+            <td><strong>Tsiolkovsky Fuel Budget (Δm in grams)</strong></td>
+            <td class="col-oiq"><span class="cmp-yes">✓ Hydrazine / Xenon / Krypton</span></td>
+            <td class="cmp-no">✗ External flight tools</td>
+            <td class="cmp-no">✗ External flight tools</td>
+            <td class="cmp-part">▲ Δv focus</td>
+            <td class="cmp-part">▲ Manual formulas</td>
+          </tr>
+          <tr>
+            <td><strong>Secondary Conjunction Pre-Screening</strong></td>
+            <td class="col-oiq"><span class="cmp-yes">✓ Full catalogue burn screen</span></td>
+            <td class="cmp-part">▲ Enterprise tier</td>
+            <td class="cmp-no">✗ Manual check</td>
+            <td class="cmp-yes">✓ Automated</td>
+            <td class="cmp-no">✗ Often omitted</td>
+          </tr>
+          <tr>
+            <td><strong>Tamper-Evident Proof of Diligence</strong></td>
+            <td class="col-oiq"><span class="cmp-yes">✓ SHA-256 chain + GitHub witness</span></td>
+            <td class="cmp-no">✗ Vendor portal DB</td>
+            <td class="cmp-no">✗ Vendor portal DB</td>
+            <td class="cmp-no">✗ Vendor portal DB</td>
+            <td class="cmp-no">✗ Unsigned logs</td>
+          </tr>
+          <tr>
+            <td><strong>Offline Third-Party Verification</strong></td>
+            <td class="col-oiq"><span class="cmp-yes">✓ Standalone HTML dossier</span></td>
+            <td class="cmp-no">✗ Requires vendor account</td>
+            <td class="cmp-no">✗ Requires vendor account</td>
+            <td class="cmp-no">✗ Requires vendor account</td>
+            <td class="cmp-no">✗ Unverified files</td>
+          </tr>
+          <tr>
+            <td><strong>Sensor Source</strong></td>
+            <td class="col-oiq"><span class="cmp-part">▲ Public CelesTrak / NORAD GP</span></td>
+            <td class="cmp-yes">✓ Proprietary global radar</td>
+            <td class="cmp-yes">✓ Optical + Beacon network</td>
+            <td class="cmp-part">▲ Space-Track + CDMs</td>
+            <td class="cmp-part">▲ Public TLEs</td>
+          </tr>
+          <tr>
+            <td><strong>Pricing &amp; Self-Hosting</strong></td>
+            <td class="col-oiq"><span class="cmp-yes">✓ MIT open source · $0 / $2,500 / $9,000</span></td>
+            <td class="cmp-no">Enterprise SaaS</td>
+            <td class="cmp-no">Enterprise SaaS</td>
+            <td class="cmp-no">Per-satellite SaaS</td>
+            <td class="cmp-no">Internal engineering time</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
 
@@ -799,6 +957,213 @@ const start = async () => {
   }
 };
 if ("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 1200 }); else setTimeout(start, 200);
+</script>
+
+<!-- DPDP slim consent banner -->
+<div class="consent-bar hide" id="consent-bar" role="dialog" aria-label="Analytics preference">
+  <span>We use privacy-first analytics to improve OrbitIQ. No personal data is sold or shared.</span>
+  <div class="consent-btns">
+    <button type="button" id="c-decline">Essential only</button>
+    <button type="button" class="c-ok" id="c-accept">Accept</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* DPDP-compliant analytics */
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ window.dataLayer.push(arguments); }
+  var CK = "orbitiq-consent-v1";
+  var allowed = localStorage.getItem(CK) === "granted";
+  gtag("consent", "default", { analytics_storage: allowed ? "granted" : "denied", ad_storage: "denied" });
+  window.__orbitiqEvents = window.__orbitiqEvents || [];
+  window.__orbitiqTrack = function(name, params){
+    var evt = Object.assign({ event: name, ts: Date.now() }, params || {});
+    window.__orbitiqEvents.push(evt);
+    if (allowed) window.dataLayer.push(evt);
+  };
+  var bar = document.getElementById("consent-bar");
+  if (bar && !localStorage.getItem(CK)) bar.classList.remove("hide");
+  document.getElementById("c-accept")?.addEventListener("click", function(){
+    localStorage.setItem(CK, "granted"); allowed = true;
+    gtag("consent", "update", { analytics_storage: "granted" }); bar.classList.add("hide");
+  });
+  document.getElementById("c-decline")?.addEventListener("click", function(){
+    localStorage.setItem(CK, "denied"); allowed = false;
+    gtag("consent", "update", { analytics_storage: "denied" }); bar.classList.add("hide");
+  });
+  document.addEventListener("click", function(e){
+    var a = e.target.closest("a, button"); if (!a) return;
+    if (a.closest(".hero")) window.__orbitiqTrack("cta_click", { label: (a.textContent || "").trim().slice(0, 60), location: "hero" });
+    var href = a.getAttribute("href") || "";
+    if (href.startsWith("https://wa.me/")) window.__orbitiqTrack("whatsapp_click");
+    else if (href.startsWith("tel:")) window.__orbitiqTrack("call_click");
+    else if (href.startsWith("mailto:")) window.__orbitiqTrack("email_click");
+  });
+  var rq = document.querySelector("#request form"), fStarted = false;
+  rq?.addEventListener("focusin", function(){ if (!fStarted) { fStarted = true; window.__orbitiqTrack("form_start", { form: "request_access" }); } });
+  rq?.addEventListener("submit", function(){ window.__orbitiqTrack("form_submit", { form: "request_access" }); });
+  var depths = {};
+  window.addEventListener("scroll", function(){
+    var h = document.documentElement, pct = Math.round((h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100);
+    [25, 50, 75, 90].forEach(function(d){ if (pct >= d && !depths[d]) { depths[d] = 1; window.__orbitiqTrack("scroll_depth", { percent: d }); } });
+  }, { passive: true });
+})();
+
+/* Flowing Section Navigator + Mobile Condensing */
+window.__SNAV_CFG = {
+  offset: 72,
+  map: [
+    ["section.hero", null, "Start here"],
+    ["#product", null, "How it works"],
+    ["#capabilities", null, "Capabilities"],
+    ["#record", null, "Live record"],
+    ["#who", null, "Who uses it"],
+    ["#fit", null, "Honest limits"],
+    ["#pricing", null, "Pricing"],
+    ["#comparison", null, "Comparison"],
+    ["#faq", null, "FAQs"],
+    ["#request", null, "Request access"]
+  ],
+  rows: [".steps", ".caps", ".plans"],
+  foot: '<a class="a1" href="/app?view=copilot">Launch Copilot</a><a class="a2" href="#request">Request access</a>',
+  dock: '<a class="d1" href="/app?view=copilot">Launch Copilot</a><a class="d2" href="/sky">Live Sky</a><a class="d3" href="https://wa.me/919711488480" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>'
+};
+(function(){
+  if (window.__snav) return; window.__snav = 1;
+  function ready(f){ function go(){ setTimeout(f, 150); } if (document.readyState !== "loading") go(); else document.addEventListener("DOMContentLoaded", go); }
+  ready(function(){
+    if (document.body.classList.contains("editor_enable") || document.querySelector(".o_we_website_top_actions")) return;
+    var C = window.__SNAV_CFG; if (!C) return;
+    var all = Array.prototype.slice.call(document.querySelectorAll("section.hero, section.sec"));
+    function find(m){
+      if (m[0]) return document.querySelector(m[0]);
+      for (var i = 0; i !== all.length; i++) { var h = all[i].querySelector("h1,h2"); if (h && m[1].test(h.textContent)) return all[i]; }
+      return null;
+    }
+    var secs = [];
+    C.map.forEach(function(m){ var el = find(m); if (el && secs.every(function(s){ return s.el !== el; })) secs.push({el: el, label: m[2]}); });
+    if (secs.length < 4) return;
+    var mobile = window.matchMedia("(max-width:760px)");
+    function rows(){
+      (C.rows || []).forEach(function(sel){
+        Array.prototype.forEach.call(document.querySelectorAll(sel), function(r){
+          if (r.children.length > 2 && !r.classList.contains("snr")) {
+            r.classList.add("snr");
+            r.addEventListener("scroll", function(){
+              if (!r.dataset.snTracked) { r.dataset.snTracked = "1"; window.__orbitiqTrack?.("swipe_row_scroll", { row: sel }); }
+            }, { passive: true });
+          }
+        });
+      });
+    }
+    rows();
+    var mt = 0;
+    new MutationObserver(function(){
+      clearTimeout(mt);
+      mt = setTimeout(function(){
+        rows(); all = Array.prototype.slice.call(document.querySelectorAll("section.hero, section.sec"));
+        secs.forEach(function(s){
+          if (s.el.isConnected) return;
+          if (s.el._snm && s.el._snm.parentNode) s.el._snm.parentNode.removeChild(s.el._snm);
+          var e = find(C.map.filter(function(m){ return m[2] === s.label; })[0]); if (e) s.el = e;
+        });
+        clip();
+      }, 250);
+    }).observe(document.body, {childList: true, subtree: true});
+
+    function bgOf(el){ while (el && el !== document.documentElement) { var c = getComputedStyle(el).backgroundColor; if (c && c !== "transparent" && !/rgba\(.*,\s*0\)$/.test(c)) return c; el = el.parentElement; } return "#04060a"; }
+    function clip(){
+      if (!mobile.matches) return;
+      var lim = Math.round(window.innerHeight * 1.2);
+      secs.forEach(function(s, i){
+        var el = s.el; if (i === 0 || el.dataset.snm) return;
+        if (el.scrollHeight < lim * 1.45) return;
+        el.dataset.snm = "1"; var bg = bgOf(el);
+        el.classList.add("snm-clip"); el.style.maxHeight = lim + "px"; el.style.setProperty("--snm-bg", bg);
+        var w = document.createElement("div"); w.className = "snm-more"; w.style.background = bg;
+        w.style.setProperty("--sn-more", "#fff");
+        var b = document.createElement("button"); b.type = "button"; b.innerHTML = "Show more <b>↓</b>"; b.setAttribute("aria-expanded","false");
+        b.addEventListener("click", function(){
+          var open = !el.classList.contains("snm-open"); el.classList.toggle("snm-open", open);
+          el.classList.toggle("snm-clip", !open); el.style.maxHeight = open ? "" : lim + "px";
+          b.innerHTML = open ? "Show less <b>↑</b>" : "Show more <b>↓</b>"; b.setAttribute("aria-expanded", String(open));
+          if (open) window.__orbitiqTrack?.("show_more", { section: s.label });
+          if (!open) el.scrollIntoView({behavior:"smooth", block:"start"});
+        });
+        w.appendChild(b); el.parentNode.insertBefore(w, el.nextSibling); el._snm = w;
+      });
+    }
+    setTimeout(clip, 700);
+
+    var h = document.createElement("button"); h.className = "snav-h"; h.type = "button";
+    h.setAttribute("aria-label","Open the list of sections on this page"); h.setAttribute("aria-controls","snav-p"); h.setAttribute("aria-expanded","false");
+    h.innerHTML = '<span class="bar"><i></i></span>';
+    var tip = document.createElement("div"); tip.className = "snav-tip"; tip.setAttribute("aria-hidden","true");
+    var bd = document.createElement("div"); bd.className = "snav-bd";
+    var p = document.createElement("nav"); p.className = "snav-p"; p.id = "snav-p"; p.setAttribute("aria-label","Sections on this page");
+    var html = '<div class="snav-hd"><span>On this page</span><em></em></div><div class="snav-pr"><i></i></div><ul class="snav-ul">';
+    secs.forEach(function(s, i){ var n = i + 1; html += '<li><a href="#" data-i="' + i + '" style="transition-delay:' + (i * 0.03) + 's"><span class="n">' + (n > 9 ? n : "0" + n) + '</span>' + s.label + '<span class="here">You are here</span></a></li>'; });
+    html += '</ul><div class="snav-ft">' + C.foot + '</div>';
+    p.innerHTML = html;
+    document.body.appendChild(bd); document.body.appendChild(p); document.body.appendChild(tip); document.body.appendChild(h);
+    var links = p.querySelectorAll(".snav-ul a"), cnt = p.querySelector(".snav-hd em"), pr = p.querySelector(".snav-pr i"), hb = h.querySelector(".bar i");
+    var cur = -1, seen = {}, viewed = {}, tipT = 0, quiet = 0;
+    function open(method){
+      document.body.classList.add("snav-open"); p.classList.add("on"); bd.classList.add("on"); h.setAttribute("aria-expanded","true");
+      window.__orbitiqTrack?.("nav_open", { method: method || "tap" });
+      var c = links[cur]; if (c) c.scrollIntoView({block:"nearest"});
+    }
+    function close(){ document.body.classList.remove("snav-open"); p.classList.remove("on"); bd.classList.remove("on"); h.setAttribute("aria-expanded","false"); }
+    h.addEventListener("click", function(){ p.classList.contains("on") ? close() : open("tap"); });
+    bd.addEventListener("click", close);
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") close(); });
+    Array.prototype.forEach.call(links, function(a){
+      a.addEventListener("click", function(e){
+        e.preventDefault(); var s = secs[+a.dataset.i]; close(); quiet = Date.now() + 1400;
+        window.__orbitiqTrack?.("nav_jump", { section: s.label });
+        window.scrollTo({top: Math.max(0, s.el.getBoundingClientRect().top + window.pageYOffset - (C.offset || 70)), behavior: "smooth"});
+      });
+    });
+    var sx = null, sy = 0;
+    document.addEventListener("touchstart", function(e){ var t = e.touches[0]; sx = t.clientX; sy = t.clientY; }, {passive: true});
+    document.addEventListener("touchend", function(e){
+      if (sx === null) return; var t = e.changedTouches[0], dx = t.clientX - sx, dy = Math.abs(t.clientY - sy);
+      if (sx < 22 && dx > 50 && dy < 60) open("swipe"); else if (p.classList.contains("on") && dx < -50 && dy < 60) close();
+      sx = null;
+    }, {passive: true});
+    function setCur(i){
+      if (i === cur) return; cur = i; seen[i] = 1;
+      if (!viewed[i]) { viewed[i] = 1; window.__orbitiqTrack?.("section_view", { section: secs[i].label, index: i }); }
+      Array.prototype.forEach.call(links, function(a, k){ a.classList.toggle("cur", k === i); a.classList.toggle("seen", !!seen[k] && k !== i); if (k === i) a.setAttribute("aria-current","true"); else a.removeAttribute("aria-current"); });
+      cnt.textContent = (i + 1) + " of " + secs.length;
+      pr.style.width = hb.style.height = ((i + 1) / secs.length * 100) + "%";
+      if (i > 0 && !p.classList.contains("on") && Date.now() > quiet) {
+        var n = i + 1; tip.innerHTML = "<b>" + (n > 9 ? n : "0" + n) + "</b>" + secs[i].label;
+        tip.classList.add("on"); clearTimeout(tipT); tipT = setTimeout(function(){ tip.classList.remove("on"); }, 1700);
+      }
+    }
+    var dock = null;
+    if (mobile.matches && C.dock) {
+      dock = document.createElement("div"); dock.className = "snd"; dock.setAttribute("role","region"); dock.setAttribute("aria-label","Quick actions");
+      dock.innerHTML = C.dock; document.body.appendChild(dock); document.body.classList.add("snd-has");
+    }
+    var tick = false;
+    function onScroll(){
+      if (tick) return; tick = true;
+      requestAnimationFrame(function(){
+        tick = false; var mid = window.innerHeight * 0.38, best = 0;
+        for (var i = 0; i !== secs.length; i++) { if (secs[i].el.getBoundingClientRect().top - mid > 0) break; best = i; }
+        setCur(best);
+        h.classList.toggle("hide", window.pageYOffset < window.innerHeight * 0.4);
+        if (dock) dock.classList.toggle("on", window.pageYOffset > window.innerHeight * 0.6);
+      });
+    }
+    window.addEventListener("scroll", onScroll, {passive: true});
+    window.addEventListener("resize", onScroll);
+    onScroll();
+  });
+})();
 </script>
 </body>
 </html>

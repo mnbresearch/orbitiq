@@ -248,7 +248,10 @@
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const paramKey = new URLSearchParams(location.search).get("apiKey") || new URLSearchParams(location.search).get("key");
+if (paramKey) localStorage.setItem("orbitiq-apikey", paramKey);
 const KEY = () => localStorage.getItem("orbitiq-apikey");
+const TOKEN = () => localStorage.getItem("orbitiq-session");
 
 const fmtPc = p => {
   if (p == null || !isFinite(Number(p))) return "—";
@@ -259,9 +262,15 @@ const fmtT = t => t ? String(t).replace("T"," ").replace(/\..*$/,"") : "—";
 
 async function api(path, opts = {}) {
   const k = KEY();
+  const t = TOKEN();
   const r = await fetch("/api/v1" + path, {
     ...opts,
-    headers: { "Content-Type": "application/json", ...(k ? { "X-API-Key": k } : {}), ...(opts.headers || {}) }
+    headers: {
+      "Content-Type": "application/json",
+      ...(k ? { "X-API-Key": k } : {}),
+      ...(t ? { "Authorization": "Bearer " + t } : {}),
+      ...(opts.headers || {})
+    }
   });
   const text = await r.text();
   let body; try { body = JSON.parse(text); } catch { body = { raw: text }; }

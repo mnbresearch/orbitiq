@@ -499,12 +499,21 @@ document.addEventListener("click", e => { const m = document.getElementById("mor
   // Autonomous Multi-Agent AI Operations Console. Mounted lazily on first open.
   import { mountAgentOps } from "/js/agentops.js";
   let aiMounted = false;
+  function ensureAiMounted() {
+    if (aiMounted) return;
+    aiMounted = true;
+    mountAgentOps(document.getElementById("view-ai"));
+  }
   document.querySelectorAll('.tab[data-view="ai"]').forEach(b =>
-    b.addEventListener("click", () => {
-      if (aiMounted) return;
-      aiMounted = true;
-      mountAgentOps(document.getElementById("view-ai"));
-    }));
+    b.addEventListener("click", ensureAiMounted));
+
+  try {
+    const p = new URLSearchParams(window.location.search);
+    const v = p.get("view");
+    if (v === "copilot" || v === "ai") {
+      setTimeout(ensureAiMounted, 50);
+    }
+  } catch (_) {}
 </script>
 </body>
 </html>
