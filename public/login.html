@@ -88,8 +88,10 @@ async function signIn(body, btn, label) {
     localStorage.setItem("orbitiq-user", JSON.stringify(d.user));
     if (d.workspace && d.workspace.apiKey) localStorage.setItem("orbitiq-apikey", d.workspace.apiKey);
     msg("Signed in" + (d.user.name ? " as " + d.user.name : "") + " — opening…", true);
-    // Operators go to the console, administrators to the admin page.
-    location.href = d.user.role === "admin" ? "/admin.html" : "/app";
+    // Operators go to the requested next path (if safe relative) or console; administrators to the admin page.
+    const nextUrl = new URLSearchParams(location.search).get("next");
+    const safeNext = (nextUrl && nextUrl.startsWith("/") && !nextUrl.startsWith("//")) ? nextUrl : null;
+    location.href = safeNext || (d.user.role === "admin" ? "/admin.html" : "/app");
   } catch (err) { msg(err.message, false); }
   btn.disabled = false; btn.textContent = label;
 }
