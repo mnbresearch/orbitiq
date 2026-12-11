@@ -1,0 +1,114 @@
+{
+ "plausible": true,
+ "implausibleReasons": [],
+ "version": "covcal-v1-2026-09",
+ "generatedAt": "2026-12-11T21:29:52.444Z",
+ "snapshots": 14,
+ "snapshotSpanDays": 15.29,
+ "objectsWithMultipleElementSets": 3410,
+ "pairsAttempted": 20412,
+ "pairsUsable": 20412,
+ "byKind": {
+  "payload": {
+   "bins": [
+    {
+     "lagFrom": 0,
+     "lagTo": 0.5,
+     "midLagDays": 0.25,
+     "n": 2002,
+     "sigmaR": 0.038,
+     "sigmaI": 0.41,
+     "sigmaC": 0.0377,
+     "outlierFractionInTrack": 0.1958
+    },
+    {
+     "lagFrom": 0.5,
+     "lagTo": 1,
+     "midLagDays": 0.75,
+     "n": 9255,
+     "sigmaR": 0.1336,
+     "sigmaI": 3.7151,
+     "sigmaC": 0.1339,
+     "outlierFractionInTrack": 0.1076
+    },
+    {
+     "lagFrom": 1,
+     "lagTo": 2,
+     "midLagDays": 1.5,
+     "n": 7336,
+     "sigmaR": 0.2124,
+     "sigmaI": 8.8954,
+     "sigmaC": 0.1891,
+     "outlierFractionInTrack": 0.1318
+    },
+    {
+     "lagFrom": 2,
+     "lagTo": 3,
+     "midLagDays": 2.5,
+     "n": 1119,
+     "sigmaR": 0.3476,
+     "sigmaI": 22.5297,
+     "sigmaC": 0.2852,
+     "outlierFractionInTrack": 0.0572
+    },
+    {
+     "lagFrom": 3,
+     "lagTo": 5,
+     "midLagDays": 4,
+     "n": 653,
+     "sigmaR": 0.6217,
+     "sigmaI": 47.9535,
+     "sigmaC": 0.398,
+     "outlierFractionInTrack": 0.0643
+    },
+    {
+     "lagFrom": 5,
+     "lagTo": 7,
+     "midLagDays": 6,
+     "n": 34,
+     "sigmaR": 0.4879,
+     "sigmaI": 35.6548,
+     "sigmaC": 0.2171,
+     "outlierFractionInTrack": 0.1765
+    }
+   ],
+   "fit": {
+    "sigmaR": {
+     "a": 0.0213,
+     "b": 0.135,
+     "bins": 6,
+     "n": 20399
+    },
+    "sigmaI": {
+     "a": 0,
+     "b": 10.9553,
+     "bins": 6,
+     "n": 20399
+    },
+    "sigmaC": {
+     "a": 0.0608,
+     "b": 0.0851,
+     "bins": 6,
+     "n": 20399
+    }
+   },
+   "pairs": 20405
+  },
+  "rocket body": {
+   "bins": [],
+   "fit": {
+    "sigmaR": null,
+    "sigmaI": null,
+    "sigmaC": null
+   },
+   "pairs": 7
+  }
+ },
+ "method": "For each object, successive published element sets are paired. The older set is propagated to the newer set's epoch and the position difference is decomposed in the RIC frame of the newer state. Spread is summarised with the median absolute deviation scaled by 1.4826, not the standard deviation, so that manoeuvres and bad element sets in the tail cannot dominate. A weighted straight line is fitted through the binned values, with the slope clamped at zero.",
+ "limits": "This measures agreement between successive element sets, not accuracy against the true orbit. Both sets come from the same sensor network and fitting process, so shared systematic error cancels in the difference and the true uncertainty is LARGER than shown — by an amount public data cannot reveal. In the other direction, manoeuvres between the two epochs appear as residuals and inflate the spread. Because of the first effect these figures are used only as a lower bound: they can widen the covariance used for probability of collision, never narrow it.",
+ "usage": "Applied as a floor. Where the modelled sigma is already wider, the model stands. Where the model is tighter than objects' own element sets agree with each other, the model is over-confident and the measured value is used instead.",
+ "computeMs": 443,
+ "catalogueSize": 16961,
+ "sampleModulo": 5,
+ "usable": true
+}
