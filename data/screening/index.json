@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-12-19T13:50:20.660Z",
+  "catalogSize": 19641,
+  "screenedPopulation": 6000,
+  "totalMs": 1207292,
+  "failed": 0,
+  "screens": [
+    {
+      "org": null,
+      "hours": 3,
+      "thresholdKm": 10,
+      "events": 100,
+      "computeMs": 34903
+    },
+    {
+      "org": null,
+      "hours": 12,
+      "thresholdKm": 25,
+      "events": 100,
+      "computeMs": 171848
+    },
+    {
+      "org": null,
+      "hours": 24,
+      "thresholdKm": 25,
+      "events": 100,
+      "computeMs": 360547
+    },
+    {
+      "org": null,
+      "hours": 24,
+      "thresholdKm": 50,
+      "events": 100,
+      "computeMs": 385116
+    },
+    {
+      "org": "spacex",
+      "hours": 12,
+      "thresholdKm": 25,
+      "events": 100,
+      "computeMs": 176745
+    },
+    {
+      "org": "spacex",
+      "hours": 3,
+      "thresholdKm": 10,
+      "events": 100,
+      "computeMs": 35995
+    },
+    {
+      "org": "debris",
+      "hours": 12,
+      "thresholdKm": 25,
+      "events": 100,
+      "computeMs": 7906
+    },
+    {
+      "org": "debris",
+      "hours": 3,
+      "thresholdKm": 10,
+      "events": 50,
+      "computeMs": 5053
+    },
+    {
+      "org": "oneweb",
+      "hours": 12,
+      "thresholdKm": 25,
+      "events": 22,
+      "computeMs": 3940
+    },
+    {
+      "org": "oneweb",
+      "hours": 3,
+      "thresholdKm": 10,
+      "events": 2,
+      "computeMs": 3824
+    },
+    {
+      "org": "kuiper",
+      "hours": 12,
+      "thresholdKm": 25,
+      "events": 100,
+      "computeMs": 4674
+    },
+    {
+      "org": "kuiper",
+      "hours": 3,
+      "thresholdKm": 10,
+      "events": 88,
+      "computeMs": 3989
+    }
+  ]
+}
